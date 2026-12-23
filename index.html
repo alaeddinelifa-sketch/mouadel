@@ -1,40 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-
-<h2>حساب المعدل</h2>
-
-<input id="m" type="number" placeholder="أدخل علامة الرياضيات">
-<input id="ma" type="number" placeholder="أدخل معامل الرياضيات">
-<input id="phy" type="number" placeholder="أدخل علامة الفيزياء">
-<input id="phys" type="number" placeholder="أدخل معامل الفيزياء">
-<input id="sci" type="number" placeholder="أدخل علامة العلوم">
-<input id="scie" type="number" placeholder="أدخل معامل العلوم">
-<button onclick="avg()">احسب</button>
-<p id="de">......</p>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية علاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body { direction: rtl; text-align: center; }
-input, button { display: block; margin: 8px auto; font-size: 18px; }
-button { background: blue; color: white; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; min-height: 100vh; font-family: Cairo, sans-serif; color: white; background: linear-gradient(160deg, #0f172a, #312e81); }
+main { max-width: 440px; margin: auto; }
+h1 { text-align: center; color: #fbbf24; }
+.bar { height: 10px; background: #ffffff22; border-radius: 10px; overflow: hidden; }
+#fill { height: 100%; width: 0; background: #fbbf24; transition: width .6s; }
+.card { background: #ffffff14; border: 1px solid #ffffff22; border-radius: 20px; padding: 16px; margin-top: 16px; }
+.card h2 { margin: 0; font-size: 20px; }
+button { font-family: inherit; font-size: 16px; border: 0; border-radius: 12px; padding: 10px 18px; margin: 4px; background: #6366f1; color: white; }
+button:active { transform: scale(.95); }
+.quiz { display: none; }
+.open .quiz { display: block; }
 </style>
+</head>
+<body>
+<main>
+  <h1>✨ (صفحتي الأولى ( تجريبي فقط</h1>
+  <p id="count"></p>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="list"></div>
+</main>
 
 <script>
-function avg() {
-  let math = document.getElementById("m").value;
-  let math1 = document.getElementById("ma").value;
-  let physice = document.getElementById("phy").value;
-  let physice1 = document.getElementById("phys").value;
-  let science = document.getElementById("sci").value;
-  let science1 = document.getElementById("scie").value;
+const lessons = [
+  { title: "🧱 HTML", text: "تبني هيكل الصفحة.", q: "وسم العنوان الكبير؟", options: ["<p>", "<h1>"], good: "<h1>" },
+  { title: "🎨 CSS", text: "تعطي الصفحة شكلها.", q: "خاصية لون الكتابة؟", options: ["color", "background"], good: "color" },
+  { title: "⚡ JavaScript", text: "تجعل الصفحة تتفاعل.", q: "كيف ننشئ متغيراً؟", options: ["let", "style"], good: "let" }
+];
 
-  let total = Number(math) * Number(math1) + Number(physice) * Number(physice1) + Number(science) * Number(science1);
-  let coef = Number(math1) + Number(physice1) + Number(science1);
-  let moud = total / coef;
+let done = [];
+try { done = JSON.parse(localStorage.getItem("done")) || []; } catch (e) {}
 
-  if (moud >= 10) {
-    document.getElementById("de").textContent = "التقدير: ناجح، المعدل: " + moud.toFixed(2);
-  } else {
-    document.getElementById("de").textContent = "التقدير: راسب، المعدل: " + moud.toFixed(2);
-  }
+function update() {
+  document.getElementById("count").textContent = "أنجزت " + done.length + " من " + lessons.length;
+  document.getElementById("fill").style.width = (done.length / lessons.length * 100) + "%";
 }
+
+lessons.forEach(function (lesson, i) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = "<h2></h2><p></p><button>ابدأ الاختبار</button><div class='quiz'><p></p></div>";
+  card.querySelector("h2").textContent = lesson.title;
+  card.querySelector("p").textContent = lesson.text;
+  card.querySelector("button").onclick = function () { card.classList.toggle("open"); };
+
+  const quiz = card.querySelector(".quiz");
+  quiz.querySelector("p").textContent = lesson.q;
+  lesson.options.forEach(function (option) {
+    const b = document.createElement("button");
+    b.textContent = option;
+    b.onclick = function () {
+      if (option !== lesson.good) {
+        quiz.querySelector("p").textContent = "❌ حاول مرة أخرى: " + lesson.q;
+        return;
+      }
+      quiz.querySelector("p").textContent = "✅ أحسنت!";
+      if (!done.includes(i)) done.push(i);
+      try { localStorage.setItem("done", JSON.stringify(done)); } catch (e) {}
+      update();
+    };
+    quiz.appendChild(b);
+  });
+  document.getElementById("list").appendChild(card);
+});
+
+update();
 </script>
+</body>
+</html>
