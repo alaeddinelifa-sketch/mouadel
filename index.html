@@ -1,0 +1,40 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+
+<h2>حساب المعدل</h2>
+
+<input id="m" type="number" placeholder="أدخل علامة الرياضيات">
+<input id="ma" type="number" placeholder="أدخل معامل الرياضيات">
+<input id="phy" type="number" placeholder="أدخل علامة الفيزياء">
+<input id="phys" type="number" placeholder="أدخل معامل الفيزياء">
+<input id="sci" type="number" placeholder="أدخل علامة العلوم">
+<input id="scie" type="number" placeholder="أدخل معامل العلوم">
+<button onclick="avg()">احسب</button>
+<p id="de">......</p>
+
+<style>
+body { direction: rtl; text-align: center; }
+input, button { display: block; margin: 8px auto; font-size: 18px; }
+button { background: blue; color: white; }
+</style>
+
+<script>
+function avg() {
+  let math = document.getElementById("m").value;
+  let math1 = document.getElementById("ma").value;
+  let physice = document.getElementById("phy").value;
+  let physice1 = document.getElementById("phys").value;
+  let science = document.getElementById("sci").value;
+  let science1 = document.getElementById("scie").value;
+
+  let total = Number(math) * Number(math1) + Number(physice) * Number(physice1) + Number(science) * Number(science1);
+  let coef = Number(math1) + Number(physice1) + Number(science1);
+  let moud = total / coef;
+
+  if (moud >= 10) {
+    document.getElementById("de").textContent = "التقدير: ناجح، المعدل: " + moud.toFixed(2);
+  } else {
+    document.getElementById("de").textContent = "التقدير: راسب، المعدل: " + moud.toFixed(2);
+  }
+}
+</script>
